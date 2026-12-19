@@ -220,3 +220,12 @@ p { margin: 0; }
   .ep-g { grid-column: 2; }
   .ep-w { display: none; }
 }
+
+/* Documentary title card (no cleared still yet) */
+.doc-card { position: relative; display: grid; place-content: center; justify-items: center; gap: 14px; aspect-ratio: 21 / 9; padding: 32px; text-align: center; background: radial-gradient(ellipse at 50% 40%, #16264a 0%, var(--navy) 45%, var(--ink) 100%); border: 1px solid var(--rule); }
+.doc-kicker { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--silver); }
+.doc-title { font-size: clamp(36px, 6vw, 88px); line-height: 1; letter-spacing: -.03em; color: var(--chalk); }
+.doc-title em { color: #EDE6D6; }
+.doc-sub { font-family: var(--serif); font-style: italic; font-size: clamp(18px, 2vw, 26px); color: var(--silver); }
+.doc-note { position: absolute; left: 18px; bottom: 16px; font-size: 12px; color: var(--muted); }
+@media (max-width: 560px) { .doc-card { aspect-ratio: 4 / 5; } }

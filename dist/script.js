@@ -46,7 +46,7 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.section-head, .case-head, .index-list li, .film:not(.ep), .rundown li, .study, .service-list li, .about-copy, .contact-mail').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  $$('.section-head, .case-head, .doc-card, .index-list li, .film:not(.ep), .rundown li, .study, .service-list li, .about-copy, .contact-mail').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 }
 
 /* Player dialog: embeds YouTube / Drive films and local studies */
