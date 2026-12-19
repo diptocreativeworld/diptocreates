@@ -52,6 +52,8 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
 /* Player dialog: embeds YouTube / Drive films and local studies */
 const player = $('#player'), stage = $('#player-stage'), titleEl = $('#player-title'), external = $('#player-external');
 let lastTrigger = null;
+// Inside a sandboxed preview frame, third-party embeds are blocked: open films as plain links instead.
+const framed = (() => { try { return window.self !== window.top; } catch { return true; } })();
 function openPlayer({ title, ratio, iframe, video, href }) {
   stage.replaceChildren();
   stage.style.setProperty('--ratio', ratio.replace('/', ' / '));
@@ -75,7 +77,7 @@ player.addEventListener('click', e => { if (e.target === player) closePlayer(); 
 $('#player-close').addEventListener('click', closePlayer);
 
 $$('.film[data-embed]').forEach(card => card.addEventListener('click', e => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || typeof player.showModal !== 'function') return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || framed || typeof player.showModal !== 'function') return;
   e.preventDefault(); lastTrigger = card;
   openPlayer({ title: card.dataset.title, ratio: card.dataset.ratio, iframe: card.dataset.embed, href: card.href });
 }));
