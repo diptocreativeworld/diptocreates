@@ -18,7 +18,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.conta
 
 /* Active section in nav */
 const links = new Map($$('a[href^="#"]', nav).map(a => [a.getAttribute('href').slice(1), a]));
-const navMap = { qinetic: 'work', chefonline: 'work', slick: 'work' };
+const navMap = { chefonline: 'work', slick: 'work', logo: 'work', studies: 'films' };
 const spy = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
@@ -46,7 +46,7 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.section-head, .case-head, .index-list li, .film, .study, .service-list li, .about-copy, .contact-mail').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  $$('.section-head, .case-head, .index-list li, .film:not(.ep), .rundown li, .study, .service-list li, .about-copy, .contact-mail').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 }
 
 /* Player dialog: embeds YouTube / Drive films and local studies */
@@ -85,5 +85,5 @@ $$('.study').forEach(card => card.addEventListener('click', () => {
   lastTrigger = card;
   const tall = portrait.matches;
   if (typeof player.showModal !== 'function') { location.href = tall ? card.dataset.videoPortrait : card.dataset.video; return; }
-  openPlayer({ title: card.dataset.title, ratio: tall ? '9/16' : '16/9', video: tall ? card.dataset.videoPortrait : card.dataset.video });
+  openPlayer({ title: card.dataset.title, ratio: card.dataset.ratio || (tall ? '9/16' : '16/9'), video: tall ? card.dataset.videoPortrait : card.dataset.video });
 }));
