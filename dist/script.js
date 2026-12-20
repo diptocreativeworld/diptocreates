@@ -28,18 +28,45 @@ const spy = new IntersectionObserver(entries => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 $$('main section[id]').forEach(s => spy.observe(s));
 
-/* Hero film: load only when motion is allowed; pick orientation */
+/* Hero film: load only when motion is allowed; pick orientation.
+   The film is driven by the scroll: it plays at a speed set by how hard the wheel
+   (or finger, or keys) moves the page, eases off, and stops when the scrolling stops. */
 const hero = $('.hero-film');
 function loadHero() {
   if (reduced.matches) { hero.pause(); hero.removeAttribute('src'); hero.load(); return; }
   const src = portrait.matches ? hero.dataset.srcPortrait : hero.dataset.src;
-  if (hero.getAttribute('src') !== src) { hero.src = src; hero.poster = portrait.matches ? 'assets/materials/P01.jpg' : 'assets/materials/L01.jpg'; }
-  hero.play().catch(() => {});
+  if (hero.getAttribute('src') !== src) {
+    hero.preload = 'auto';
+    hero.src = src; hero.poster = portrait.matches ? 'assets/materials/P01.jpg' : 'assets/materials/L01.jpg';
+    hero.load();
+  }
 }
 loadHero();
 reduced.addEventListener('change', loadHero);
 portrait.addEventListener('change', loadHero);
-document.addEventListener('visibilitychange', () => { if (document.hidden) hero.pause(); else if (!reduced.matches) hero.play().catch(() => {}); });
+{
+  let energy = 0, raf = 0, lastY = scrollY, playing = false;
+  const MAX_RATE = 4, MIN_RATE = 0.12;
+  const kick = amount => {
+    if (reduced.matches || document.hidden) return;
+    energy = Math.min(energy + amount, MAX_RATE);
+    if (!raf) raf = requestAnimationFrame(tick);
+  };
+  function tick() {
+    energy *= 0.9;                                   // friction: the film coasts to a halt
+    if (energy < MIN_RATE || scrollY > innerHeight * 1.2) {
+      energy = 0; raf = 0;
+      if (playing) { hero.pause(); playing = false; }
+      return;
+    }
+    hero.playbackRate = Math.max(0.25, energy);
+    if (!playing) { playing = true; hero.play().catch(() => { playing = false; }); }
+    raf = requestAnimationFrame(tick);
+  }
+  addEventListener('wheel', e => kick(Math.min(Math.abs(e.deltaY) + Math.abs(e.deltaX), 240) / 100), { passive: true });
+  addEventListener('scroll', () => { const d = Math.abs(scrollY - lastY); lastY = scrollY; kick(Math.min(d, 200) / 140); }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { hero.pause(); playing = false; energy = 0; } });
+}
 
 /* Reveal on scroll */
 if (!reduced.matches && 'IntersectionObserver' in window) {
