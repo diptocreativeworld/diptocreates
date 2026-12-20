@@ -189,7 +189,7 @@ $$('.study').forEach(card => card.addEventListener('click', () => {
       el = document.createElement('iframe');
       el.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&start=0&end=${SECONDS}&loop=1&playlist=${id}`;
       el.allow = 'autoplay; encrypted-media'; el.tabIndex = -1; el.title = '';
-      el.addEventListener('load', () => setTimeout(() => el.classList.add('on'), 1600), { once: true });
+      el.addEventListener('load', () => setTimeout(() => el.classList.add('on'), 3000), { once: true });
     }
     el.className = 'peek'; el.setAttribute('aria-hidden', 'true');
     frame.insertBefore(el, frame.querySelector('.play'));

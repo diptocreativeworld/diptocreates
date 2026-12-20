@@ -81,3 +81,41 @@
     setTimeout(() => { btn.textContent = 'Copy address'; }, 2200);
   }));
 }
+
+/* Previews: hovering a film (or, on touch screens, scrolling it to the middle of the
+   screen) plays its first 12 seconds, muted and looping, over the still. */
+(() => {
+  const SECONDS = 12;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const framed = (() => { try { return self !== top; } catch { return true; } })();
+  if (framed) return;                                   // sandboxed previews block YouTube
+  const canHover = matchMedia('(hover: hover)');
+  const cards = [...document.querySelectorAll('a[data-embed]')].filter(a => a.querySelector('.thumb, img'));
+  let current = null, timer;
+  const box = a => a.querySelector('.thumb') || a;
+  function start(a) {
+    if (reduced.matches || current === a) return;
+    const id = (a.dataset.embed.match(/embed\/([\w-]{11})/) || [])[1];
+    if (!id) return;
+    stop();
+    const f = document.createElement('iframe');
+    f.className = 'peek'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.title = '';
+    f.allow = 'autoplay; encrypted-media';
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&start=0&end=${SECONDS}&loop=1&playlist=${id}`;
+    f.addEventListener('load', () => setTimeout(() => f.classList.add('on'), 3000), { once: true });
+    const b = box(a), img = b.querySelector('img');
+    img ? img.after(f) : b.prepend(f);
+    current = a;
+  }
+  function stop() { if (current) { current.querySelector('.peek')?.remove(); current = null; } }
+  cards.forEach(a => {
+    a.addEventListener('pointerenter', () => { if (!canHover.matches) return; clearTimeout(timer); timer = setTimeout(() => start(a), 180); });
+    a.addEventListener('pointerleave', () => { clearTimeout(timer); if (current === a) stop(); });
+    a.addEventListener('click', stop);
+  });
+  if ('IntersectionObserver' in window) {
+    const mid = new IntersectionObserver(es => { if (canHover.matches) return; es.forEach(en => en.isIntersecting ? start(en.target) : current === en.target && stop()); }, { rootMargin: '-42% 0px -42% 0px' });
+    cards.forEach(a => mid.observe(a));
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+})();
