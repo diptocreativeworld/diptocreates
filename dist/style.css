@@ -258,3 +258,12 @@ p { margin: 0; }
 .reel-bar { position: fixed; left: 0; top: 0; width: 100%; height: 2px; background: var(--amber); transform-origin: 0 50%; transform: scaleX(var(--reel, 0)); }
 @media (max-width: 560px) { .reel-tc, .reel-scene { display: none; } }
 @media (prefers-reduced-motion: reduce) { .reel-tc::before { background: var(--silver); } }
+
+/* About: films off the clock */
+.about-films { grid-column: 1 / -1; margin-top: clamp(40px, 6vw, 72px); }
+.about-films .eyebrow { margin-bottom: 20px; }
+
+/* Hover / in-view previews: the first 12 seconds play silently over the still */
+.frame .peek { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity .5s ease; background: transparent; }
+.frame .peek.on { opacity: 1; }
+.frame iframe.peek { width: 140%; height: 140%; left: -20%; top: -20%; }

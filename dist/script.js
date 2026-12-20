@@ -164,3 +164,60 @@ $$('.study').forEach(card => card.addEventListener('click', () => {
   if (typeof player.showModal !== 'function') { location.href = tall ? card.dataset.videoPortrait : card.dataset.video; return; }
   openPlayer({ title: card.dataset.title, ratio: card.dataset.ratio || (tall ? '9/16' : '16/9'), video: tall ? card.dataset.videoPortrait : card.dataset.video });
 }));
+
+/* Previews: every film shows its first 12 seconds, muted and looping, while hovered
+   (or, on touch screens, while it sits in the middle of the screen). */
+{
+  const SECONDS = 12;
+  const ytId = url => (url.match(/embed\/([\w-]{11})/) || [])[1];
+  let current = null;
+  function start(card) {
+    if (reduced.matches || current === card) return;
+    stop();
+    const frame = card.querySelector('.frame');
+    if (!frame) return;
+    let el;
+    if (card.classList.contains('study')) {
+      el = document.createElement('video');
+      el.src = portrait.matches ? card.dataset.videoPortrait : card.dataset.video;
+      el.muted = true; el.playsInline = true; el.autoplay = true; el.preload = 'auto';
+      el.addEventListener('timeupdate', () => { if (el.currentTime >= SECONDS) el.currentTime = 0; });
+      el.addEventListener('playing', () => el.classList.add('on'), { once: true });
+    } else {
+      const id = ytId(card.dataset.embed || '');
+      if (!id || framed) return;                       // Drive films and sandboxed previews keep the still
+      el = document.createElement('iframe');
+      el.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&start=0&end=${SECONDS}&loop=1&playlist=${id}`;
+      el.allow = 'autoplay; encrypted-media'; el.tabIndex = -1; el.title = '';
+      el.addEventListener('load', () => setTimeout(() => el.classList.add('on'), 1600), { once: true });
+    }
+    el.className = 'peek'; el.setAttribute('aria-hidden', 'true');
+    frame.insertBefore(el, frame.querySelector('.play'));
+    current = card;
+  }
+  function stop() {
+    if (!current) return;
+    current.querySelector('.peek')?.remove();
+    current = null;
+  }
+  const cards = $$('.film, .study').filter(c => c.querySelector('.frame'));
+  const canHover = matchMedia('(hover: hover)');
+  let timer;
+  cards.forEach(card => {
+    card.addEventListener('pointerenter', () => { if (!canHover.matches) return; clearTimeout(timer); timer = setTimeout(() => start(card), 180); });
+    card.addEventListener('pointerleave', () => { clearTimeout(timer); if (current === card) stop(); });
+    card.addEventListener('click', stop);
+  });
+  if ('IntersectionObserver' in window) {
+    const mid = new IntersectionObserver(entries => {
+      if (canHover.matches) return;
+      entries.forEach(en => {
+        if (en.isIntersecting) start(en.target);
+        else if (current === en.target) stop();
+      });
+    }, { rootMargin: '-42% 0px -42% 0px' });
+    cards.forEach(c => mid.observe(c));
+  }
+  player.addEventListener('close', stop);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+}
