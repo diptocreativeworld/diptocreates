@@ -1,6 +1,6 @@
 # Dipto Creates
 
-Cinematic portfolio for Farhan Masud Dipto. Static HTML, CSS and JavaScript; serve `dist/` as the document root. No build dependencies.
+Cinematic portfolio for Farhan Dipto. Static HTML, CSS and JavaScript; serve `dist/` as the document root. No build dependencies.
 
 The site is an editorial portfolio: hero, selected-work index, case studies (Qinetic Network; ChefOnline, Salik & Co and ARTA; Slick Marketing; The Interrogation), the five material studies, services, about and contact.
 
