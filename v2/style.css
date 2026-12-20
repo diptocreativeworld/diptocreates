@@ -215,3 +215,6 @@ h2 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; font-weight: 700; f
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+.sub.rd { margin-top: 40px; }
+.roster { margin-top: 28px; font-size: 15px; line-height: 1.7; max-width: 900px; }
+.roster b { display: block; font: 500 11px/1.4 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
