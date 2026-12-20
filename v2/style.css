@@ -124,10 +124,15 @@ h2 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; font-weight: 700; f
 .big span { color: var(--dim); font-size: 15px; }
 #talk .grid { margin: 24px 0 56px; }
 .eps { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.eps a { display: grid; grid-template-columns: 76px minmax(0, 1.4fr) minmax(0, 1fr); gap: 4px 18px; align-items: baseline; min-height: 48px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.shows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 56px); align-items: start; }
+.note { margin-top: 16px; font-size: 14.5px; color: var(--dim); }
+.eps .d { color: var(--dim); font-size: 13px; text-align: right; white-space: nowrap; }
+.eps a { display: grid; grid-template-columns: 66px minmax(0, 1fr) auto; gap: 2px 14px; align-items: baseline; min-height: 48px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .eps a:hover > span:nth-child(2) { color: var(--a1); }
 .eps .tc { font-size: 13px; color: var(--a1); }
-.eps .g { color: var(--dim); font-size: 15px; }
+.eps .g { grid-column: 2; color: var(--dim); font-size: 14.5px; }
+.eps .g:empty { display: none; }
+.eps .d { grid-column: 3; grid-row: 1; }
 
 /* Rows: credits lists */
 .rows { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
@@ -138,14 +143,17 @@ h2 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; font-weight: 700; f
 #stills .rows { margin-top: 32px; }
 
 /* About */
-.about { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); }
+.about { max-width: 860px; }
+.about .kit { margin-top: 8px; }
 .kit { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .kit li { font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 3px; }
-.path { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 0; }
-.path li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; padding: 14px 0 14px; border-left: 2px solid var(--line); padding-left: 20px; position: relative; }
-.path li::before { content: ""; position: absolute; left: -7px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--v2); }
+.path { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; columns: 2; column-gap: clamp(32px, 5vw, 72px); }
+.path li { break-inside: avoid; position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 2px 16px; padding: 16px 0 16px 22px; border-left: 2px solid var(--line); }
+.path li::before { content: ""; position: absolute; left: -7px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg2); border: 2px solid var(--v2); }
 .path li:last-child::before { background: var(--head); border-color: var(--head); }
-.path .yr { font-family: var(--mono); font-size: 13px; color: var(--v2); padding-top: 2px; }
+.path .yr { grid-row: 1 / span 2; align-self: start; font-family: var(--mono); font-size: 13px; color: var(--v2); padding-top: 3px; }
+.path b { font-weight: 650; font-size: 17px; }
+.path li > span:last-child { color: var(--dim); font-size: 15px; }
 
 /* Contact */
 #contact h2 { max-width: 24ch; }
@@ -171,7 +179,9 @@ h2 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; font-weight: 700; f
 @media (max-width: 1000px) {
   .hero { grid-template-columns: 1fr; }
   .monitor { order: -1; }
-  .feature, .about { grid-template-columns: 1fr; }
+  .feature { grid-template-columns: 1fr; }
+  .shows { grid-template-columns: 1fr; }
+  .path { columns: 1; }
 }
 @media (max-width: 900px) {
   .tl { padding-block: 4px 6px; }
@@ -194,12 +204,12 @@ h2 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; font-weight: 700; f
   .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: 1fr; }
   .big { justify-items: start; text-align: left; }
-  .eps a { grid-template-columns: 66px minmax(0, 1fr); }
-  .eps .g { grid-column: 2; }
+
   .rows li { grid-template-columns: 72px minmax(0, 1fr); }
   .rows .r { grid-column: 2; }
 }
 @media (max-width: 520px) {
+  .path li { grid-template-columns: 84px minmax(0, 1fr); gap: 2px 12px; }
   .g2, .g3 { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
