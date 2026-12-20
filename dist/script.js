@@ -46,7 +46,57 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.section-head, .case-head, .doc-card, .index-list li, .film:not(.ep), .rundown li, .study, .service-list li, .about-copy, .contact-mail').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  $$('.index-list li, .rundown li, .service-list li, .about-copy p, .contact-mail').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+}
+
+/* Scroll-driven motion: hero exit, projector-gate frames, converging titles, timecode */
+{
+  const heroEl = $('.hero'), reel = $('.reel'), tc = $('.reel-tc'), scene = $('.reel-scene');
+  const tracked = $$('.frame, .doc-card, .section h2');
+  const live = new Set();
+  const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const watch = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) live.add(en.target);
+    else { live.delete(en.target); en.target.style.setProperty('--p', en.boundingClientRect.top > 0 ? 0 : 1); }
+    request();
+  }), { rootMargin: '10% 0px' });
+  const scenes = $$('main section[aria-labelledby]').map(s => ({ s, name: $('#' + s.getAttribute('aria-labelledby'))?.textContent.trim() || '' }));
+  const pad = n => String(n).padStart(2, '0');
+  let ticking = false, motion = false;
+
+  function frame() {
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    if (motion) {
+      heroEl.style.setProperty('--h', clamp(y / heroEl.offsetHeight).toFixed(3));
+      live.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        const span = el.matches('h2') ? vh * .45 : vh * .55;
+        el.style.setProperty('--p', ease(clamp((vh - top) / span)).toFixed(3));
+      });
+    }
+    const max = document.documentElement.scrollHeight - vh;
+    reel.style.setProperty('--reel', motion ? clamp(y / max).toFixed(4) : 0);
+    reel.classList.toggle('on', y > heroEl.offsetHeight * .8);
+    const f = Math.round(y), fr = f % 24, s = Math.floor(f / 24);   // one pixel scrolled = one frame at 24 fps
+    tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(fr)}`;
+    let cur = scenes[0];
+    for (const sc of scenes) if (sc.s.getBoundingClientRect().top < vh * .5) cur = sc;
+    if (cur && scene.textContent !== cur.name) scene.textContent = cur.name;
+  }
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+
+  function setMotion() {
+    motion = !reduced.matches;
+    if (motion) tracked.forEach(el => watch.observe(el));
+    else { watch.disconnect(); live.clear(); tracked.forEach(el => el.style.removeProperty('--p')); heroEl.style.removeProperty('--h'); }
+    request();
+  }
+  setMotion();
+  reduced.addEventListener('change', setMotion);
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request);
 }
 
 /* Player dialog: embeds YouTube / Drive films and local studies */
