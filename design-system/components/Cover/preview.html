@@ -1,0 +1,30 @@
+<!-- @dsCard height=320 -->
+<!doctype html><html><head><style>
+html,body{margin:0;background:var(--bg)}
+.cv{position:relative;width:960px;height:320px;background:var(--bg);overflow:hidden;font-family:var(--font-sans)}
+.cv svg{position:absolute;left:480px;top:0;width:480px;height:320px}
+.v2{fill:var(--track-v2)}.v1{fill:var(--track-v1)}.a1{fill:var(--track-a1)}.a2{fill:var(--track-a2)}
+.ln{fill:var(--lane)}.ph{fill:var(--playhead)}
+.seg{rx:var(--radius-1);ry:var(--radius-1)}
+.name{position:absolute;left:40px;bottom:64px;max-width:440px;margin:0;font-size:112px;line-height:.95;font-weight:720;font-variation-settings:"wdth" 72;letter-spacing:-.015em;color:var(--ink)}
+.tag{position:absolute;left:40px;bottom:32px;max-width:440px;margin:0;font-size:14px;color:var(--dim)}
+</style></head><body><div class="cv">
+<svg viewBox="0 0 480 320" aria-hidden="true">
+<!-- blocks: track-v2, track-v1, track-a1, track-a2 as clip segments 56px tall (space-7 + space-2), lane ground, one playhead
+     arrangement: four stacked lanes like the site's timeline, clips of unequal length bleeding off the right edge
+     pattern: the lanes themselves as a strip of unequal bands, the brand's own multitrack timeline; a literal motif row (timeline + playhead)
+     steps and radii: lane 56px, gap 12px (space-3), inset 28px (space-6); segment corners radius-1; playhead 4px wide -->
+<rect class="ln seg" x="28" y="32" width="452" height="56"/>
+<rect class="ln seg" x="28" y="100" width="452" height="56"/>
+<rect class="ln seg" x="28" y="168" width="452" height="56"/>
+<rect class="ln seg" x="28" y="236" width="452" height="56"/>
+<rect class="v2 seg" x="196" y="32" width="96" height="56"/><rect class="v2 seg" x="344" y="32" width="160" height="56"/>
+<rect class="v1 seg" x="28" y="100" width="76" height="56"/><rect class="v1 seg" x="112" y="100" width="180" height="56"/>
+<rect class="a1 seg" x="232" y="168" width="248" height="56"/>
+<rect class="a2 seg" x="28" y="236" width="140" height="56"/><rect class="a2 seg" x="300" y="236" width="104" height="56"/>
+<rect class="ph" x="318" y="20" width="4" height="284"/>
+<polygon class="ph" points="308,8 332,8 320,24"/>
+</svg>
+<p class="name">Farhan Dipto</p>
+<p class="tag">The edit suite: picture and sound on one timeline.</p>
+</div></body></html>
