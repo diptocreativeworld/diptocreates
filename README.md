@@ -1,8 +1,15 @@
 # Dipto Creates
 
-Cinematic portfolio for Farhan Masud Dipto. Static HTML, CSS and JavaScript; serve `dist/` as the document root. No build dependencies.
+Cinematic portfolio for Farhan Dipto. Static HTML, CSS and JavaScript; serve `dist/` as the document root. No build dependencies.
 
-This source matches the restored material-worlds version, including desktop and native portrait films and the buffered scroll loader. The later traveller expansion was undone and is not included.
+The site is an editorial portfolio: hero, selected-work index, case studies (Qinetic Network; ChefOnline, Salik & Co and ARTA; Slick Marketing; The Interrogation), the five material studies, services, about and contact.
+
+- `dist/index.html`: page content. Films open in an in-page player (YouTube via youtube-nocookie, Google Drive via `/preview`) and fall back to a normal link.
+- `dist/assets/work/`: local thumbnails for client and film work.
+- `dist/assets/materials/`: material-study films and posters (also used for the hero loop).
+- An Awtomatig slot is reserved as the first index item in an HTML comment in `index.html`.
+
+The previous scroll-scrubbed "material worlds" hero has been replaced; it remains in git history (commit f0dc30f).
 
 Current preview: https://dipto-creates-material-worlds.fmasud4479.chatgpt.site/
 
