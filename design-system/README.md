@@ -40,17 +40,19 @@ The page is an edit timeline. A program monitor sits at the top, a multitrack st
 
 None. The site uses words, timecodes and colour instead of icons: "Play film", "Copy", "Watch ↗". There is no logo or mark; the name is set in Archivo at 750 weight, wdth 118, in the top bar.
 
-## Accessibility notes (flagged, not yet fixed on the site)
+## Accessibility
 
-| Pair | Ratio | Where |
+Every text pair meets WCAG AA (4.5:1) in both themes, measured on the live site on 24 December 2026. The bright track colours stay for fills, rules and markers; text uses a text-safe twin.
+
+| Use | Token | Lowest ratio |
 |---|---|---|
-| white on `track-a1` | 3.05:1 | timeline segment labels (decorative, aria-hidden) |
-| `track-a1` text on `bg` light | 3.05:1 | episode codes at 13px |
-| white on `track-a2` | 3.9:1 | timeline segment labels |
-| white on `playhead` | 4.45:1 | primary button label |
-| `track-v2` text on `bg` dark | 3.6:1 | milestone and credit years in dark mode |
+| Episode codes, hovered episode title | `track-a1-text` | 5.2:1 |
+| Credit and milestone years | `track-*-text` | 4.5:1 |
+| Playhead timecode | `playhead-text` | 5.3:1 |
+| Primary button, Play film chip | `button-red` with white | 5.2:1 |
+| Labels on ochre and teal segments | `label-dark` | 4.7:1 |
 
-Fixing these means darkening ochre, teal and red slightly for text uses, or using `ink` for small labels. That is a decision for Farhan before it changes on the live site.
+The 80+ numeral stays in `track-a1` because it is display size (64px and up), where 3:1 is the rule.
 
 ## Components
 
